@@ -16,6 +16,28 @@ kaksturbo run --input demo.axt --output demo_results --backend cpu --threads 2
 
 This downloads the three-pair synthetic example from the fixed release tag: expect two finite ratios and one NA. In Windows PowerShell, use `curl.exe` instead of `curl`. [Package-index requirements](docs/PACKAGE_INDEX.md)
 
+## Bioconda install (Linux x86-64)
+
+Stable 1.1.0 is on the official Bioconda main channel. The same prefix can provide the CLI and the optional sequence-preparation tools:
+
+```bash
+conda create -n kaks-turbo --strict-channel-priority --override-channels \
+  -c conda-forge -c bioconda \
+  python=3.11 kaksturbo=1.1.0 mafft pal2nal parallel
+conda activate kaks-turbo
+kaksturbo doctor --backend cpu
+```
+
+For the repository tutorial, set the installed CLI and use tools from this prefix:
+
+```bash
+export KAKSTURBO_BIN="$(command -v kaksturbo)"
+bash scripts/run_raw_cds_demo_linux.sh --env "$CONDA_PREFIX" \
+  --parallel "$CONDA_PREFIX/bin/parallel" --output "$PWD/tutorial_demo_bioconda"
+```
+
+This route is Linux-only; GPU execution still requires supported NVIDIA hardware and drivers. [Package-index details and qualification limits](docs/PACKAGE_INDEX.md).
+
 ## Aligned input: run immediately
 
 Download the [Linux portable package](https://github.com/707728642li/KaKsTurbo/releases/tag/v1.1.0rc10), extract it, and enter the package directory. No Conda/alignment installation is needed for this example:

@@ -58,6 +58,20 @@ kaksturbo doctor --backend cpu
 
 Requires Python ≥3.11 and Linux x86-64/glibc ≥2.17 or Windows x86-64. CPU execution needs no CUDA. [Package-index installation and qualification](docs/PACKAGE_INDEX.md).
 
+### Bioconda (Linux x86-64)
+
+Stable 1.1.0 is available from the official Bioconda main channel. Create an environment with the CLI and optional alignment/tutorial tools:
+
+```bash
+conda create -n kaks-turbo --strict-channel-priority --override-channels \
+  -c conda-forge -c bioconda \
+  python=3.11 kaksturbo=1.1.0 mafft pal2nal parallel
+conda activate kaks-turbo
+kaksturbo doctor --backend cpu
+```
+
+The Bioconda package is Linux-only. The 1.1.0rc10 PyPI and existing portable release artifacts keep their original versions. [Bioconda install and qualification details](docs/PACKAGE_INDEX.md).
+
 ### Portable packages
 
 Download and extract the **whole portable package**. Both platforms include their runtime and CPU/GPU backends; core CPU execution needs neither Python, Conda nor CUDA installed separately.
@@ -78,7 +92,7 @@ The `docs2` archives include a bundled README, bilingual tutorials, methods/perf
 
 </details>
 
-**Bioconda:** the [recipe](https://github.com/bioconda/bioconda-recipes/pull/70404) awaits review and public-channel publication. Current installation routes are PyPI and the portable packages above.
+**Bioconda:** stable [1.1.0](https://anaconda.org/bioconda/kaksturbo) is published on the official `linux-64` main channel and has passed a fresh Python 3.11 Linux install, tutorial and CPU regression. See the [qualification record](docs/PACKAGE_INDEX.md). PyPI and portable downloads retain their separately qualified rc10/rc9-tutorial1 versions.
 
 ## Quick start
 

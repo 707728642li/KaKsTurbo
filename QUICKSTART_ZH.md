@@ -10,7 +10,29 @@ curl -fL https://raw.githubusercontent.com/707728642li/KaKsTurbo/v1.1.0rc10/exam
 kaksturbo run --input demo.axt --output demo_results --backend cpu --threads 2
 ```
 
-该命令从固定发布标签下载三对合成示例，预期两个有限比值和一个 NA。Windows PowerShell 中请用 `curl.exe` 替代 `curl`。Bioconda 配方仍在审核，尚不能视为公开频道安装已就绪。[安装与平台说明](docs/PACKAGE_INDEX.md)
+该命令从固定发布标签下载三对合成示例，预期两个有限比值和一个 NA。Windows PowerShell 中请用 `curl.exe` 替代 `curl`。稳定版 Bioconda 安装见下方；PyPI/便携包仍是原有 rc 版本。[安装与平台说明](docs/PACKAGE_INDEX_ZH.md)
+
+## Bioconda 安装（仅 Linux x86-64）
+
+稳定版 1.1.0 已发布于 Bioconda 官方主频道。以下命令在同一环境安装主程序和可选的序列准备工具：
+
+```bash
+conda create -n kaks-turbo --strict-channel-priority --override-channels \
+  -c conda-forge -c bioconda \
+  python=3.11 kaksturbo=1.1.0 mafft pal2nal parallel
+conda activate kaks-turbo
+kaksturbo doctor --backend cpu
+```
+
+运行仓库中的原始 CDS 教程时，明确使用该环境中的 CLI 和工具：
+
+```bash
+export KAKSTURBO_BIN="$(command -v kaksturbo)"
+bash scripts/run_raw_cds_demo_linux.sh --env "$CONDA_PREFIX" \
+  --parallel "$CONDA_PREFIX/bin/parallel" --output "$PWD/tutorial_demo_bioconda"
+```
+
+Bioconda 路径仅支持 Linux；GPU 运行仍需要受支持的 NVIDIA 设备和驱动。[安装验收与适用范围](docs/PACKAGE_INDEX_ZH.md)。
 
 已有密码子比对输入，也可使用下列便携包示例；只有原始 CDS/蛋白时，继续阅读下面的比对准备流程。
 

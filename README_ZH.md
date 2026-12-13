@@ -57,7 +57,21 @@ python -m pip install --only-binary=:all: kaksturbo==1.1.0rc10
 kaksturbo doctor --backend cpu
 ```
 
-要求 Python ≥3.11，以及 Linux x86-64/glibc ≥2.17 或 Windows x86-64。CPU 计算无需 CUDA。[安装与验收说明](docs/PACKAGE_INDEX.md)
+要求 Python ≥3.11，以及 Linux x86-64/glibc ≥2.17 或 Windows x86-64。CPU 计算无需 CUDA。[安装与验收说明](docs/PACKAGE_INDEX_ZH.md)
+
+### Bioconda（Linux x86-64）
+
+稳定版 1.1.0 已进入 Bioconda 官方主频道。创建同时包含主程序及可选比对教程工具的环境：
+
+```bash
+conda create -n kaks-turbo --strict-channel-priority --override-channels \
+  -c conda-forge -c bioconda \
+  python=3.11 kaksturbo=1.1.0 mafft pal2nal parallel
+conda activate kaks-turbo
+kaksturbo doctor --backend cpu
+```
+
+Bioconda 包仅面向 Linux；PyPI 1.1.0rc10 和现有便携包仍保留各自版本。[Bioconda 安装与验收](docs/PACKAGE_INDEX_ZH.md)。
 
 ### 便携包
 
@@ -79,7 +93,7 @@ kaksturbo doctor --backend cpu
 
 </details>
 
-**Bioconda：**[配方](https://github.com/bioconda/bioconda-recipes/pull/70404)尚待审核与官方频道上架，当前可通过 PyPI 或上述便携包安装。
+**Bioconda：**稳定版 [1.1.0](https://anaconda.org/bioconda/kaksturbo) 已发布于官方 `linux-64` 主频道，并通过 Linux Python 3.11 安装、教程及 CPU 回归验收。[安装和验收记录](docs/PACKAGE_INDEX_ZH.md)。PyPI 与便携包继续保留原有 rc 版本。
 
 ## 快速运行
 

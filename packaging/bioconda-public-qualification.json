@@ -1,0 +1,170 @@
+{
+  "schema": "kaksturbo.bioconda_public_qualification/1",
+  "qualified_utc": "2026-12-13T03:31:05.584180+00:00",
+  "status": "PASS",
+  "source": "official Bioconda linux-64 main channel",
+  "channel_url": "https://conda.anaconda.org/bioconda",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+  "glibc": "2.35",
+  "installed_version": "1.1.0",
+  "installed_build": "py311hb7cf345_0",
+  "installed_package_sha256": "529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee",
+  "repodata_sha256": "529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee",
+  "official_available_builds": [
+    {
+      "python": "3.11",
+      "build": "py311hb7cf345_0",
+      "sha256": "529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee",
+      "repodata_verified": true,
+      "archive_download_hash_verified": true
+    },
+    {
+      "python": "3.12",
+      "build": "py312h7a03e42_0",
+      "sha256": "6173d8fa21c7944d22152e572ba07470b42e5d85e02aea8412ac700a8e42def5",
+      "repodata_verified": true,
+      "archive_download_hash_verified": false
+    },
+    {
+      "python": "3.13",
+      "build": "py313h821c183_0",
+      "sha256": "305f915cd25608f5dcf3e41fea9326a75d4b0b2f797d637b5caa83e8308d5961",
+      "repodata_verified": true,
+      "archive_download_hash_verified": false
+    }
+  ],
+  "same_prefix_tools": {
+    "kaksturbo": {
+      "version": "1.1.0",
+      "build": "py311hb7cf345_0",
+      "channel": "bioconda"
+    },
+    "mafft": {
+      "version": "7.526",
+      "build": "h4bc722e_0",
+      "channel": "conda-forge"
+    },
+    "pal2nal": {
+      "version": "14.1",
+      "build": "pl5321hdfd78af_3",
+      "channel": "bioconda"
+    },
+    "parallel": {
+      "version": "20260922",
+      "build": "hd8ed1ab_0",
+      "channel": "conda-forge"
+    },
+    "python": {
+      "version": "3.11.18",
+      "build": "h5f976f7_0_cpython",
+      "channel": "conda-forge"
+    }
+  },
+  "checks": {
+    "version": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "doctor_cpu": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "validate": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "aligned_run": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "resume": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "export": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "doctor_gpu_unavailable": {
+      "exit_code": 4,
+      "expected_exit_code": 4,
+      "pass": true
+    },
+    "run_gpu_unavailable": {
+      "exit_code": 4,
+      "expected_exit_code": 4,
+      "pass": true
+    },
+    "main1000": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "selected49": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    },
+    "raw_tutorial": {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "pass": true
+    }
+  },
+  "regression": [
+    {
+      "dataset": "aligned",
+      "requested_pairs": 3,
+      "finite": 2,
+      "NA": 1,
+      "model_slots": 42,
+      "nine_scientific_files_byte_identical": null,
+      "scientific_file_count": 0,
+      "quality_counts_identical": null
+    },
+    {
+      "dataset": "main1000",
+      "requested_pairs": 1000,
+      "finite": 986,
+      "NA": 14,
+      "model_slots": 14000,
+      "nine_scientific_files_byte_identical": true,
+      "scientific_file_count": 9,
+      "quality_counts_identical": true
+    },
+    {
+      "dataset": "selected49",
+      "requested_pairs": 49,
+      "finite": 49,
+      "NA": 0,
+      "model_slots": 686,
+      "nine_scientific_files_byte_identical": true,
+      "scientific_file_count": 9,
+      "quality_counts_identical": true
+    }
+  ],
+  "raw_cds_pep_tutorial": {
+    "passed": true,
+    "pairs": 4,
+    "finite": 3,
+    "NA": 1,
+    "five_outputs_byte_identical": true,
+    "tools_run_from_same_prefix": true
+  },
+  "resume_and_compatibility_export": true,
+  "explicit_gpu_unavailable_diagnostic_exit_4_no_cpu_fallback": true,
+  "limits": [
+    "Qualification ran on bioserver Linux x86_64/glibc 2.35, Python 3.11; available Python 3.12/3.13 builds were verified in official repodata but not numerically qualified here.",
+    "GPU-enabled Linux execution was not validated by this run.",
+    "Byte-identical regression confirms reproducibility against the qualified CPU references, not optimizer global convergence; existing projected-gradient exceptions remain.",
+    "No research input or raw result is included in this summary."
+  ],
+  "remote_evidence_path": "/data/codexli/projects/kaksforge/indexes_20261018/qualification_from_bioconda_1.1.0",
+  "local_evidence_path": "Codex_test/kt_indexes_20261018/qualification_from_bioconda_1.1.0"
+}
