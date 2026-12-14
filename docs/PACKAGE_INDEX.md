@@ -47,13 +47,13 @@ kaksturbo doctor --backend cpu
 
 ## Public-channel qualification
 
-The package was read from the official Bioconda `linux-64` main-channel repodata and installed into a new prefix on bioserver (Linux x86-64, glibc 2.35, Python 3.11). The `py311hb7cf345_0` archive SHA256 is `529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee`; the downloaded archive matched the main-channel repodata hash. Available Python 3.12 and 3.13 builds were observed in the same repodata, but this full numerical qualification was run only with Python 3.11.
+The package was read from the official Bioconda `linux-64` main-channel repodata and installed into a fresh Conda environment (Linux x86-64, glibc 2.35, Python 3.11). The `py311hb7cf345_0` archive SHA256 is `529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee`; the downloaded archive matched the main-channel repodata hash. Available Python 3.12 and 3.13 builds were observed in the same repodata, but this full numerical qualification was run only with Python 3.11.
 
 The public installation passed version, CPU doctor, validation, the three-pair example (2 finite + 1 NA), resume, compatibility export, and the full four-request raw-CDS/PEP → MAFFT/PAL2NAL → prepare → CPU-fit tutorial (3 finite + 1 NA). The tutorial tools and CLI all came from the new prefix. On this GPU-less host, explicit GPU doctor and run requests returned diagnostic exit code 4 and did not fall back to CPU.
 
 The 1,000-request regression produced 986 finite + 14 NA results and 14,000 model slots; the 49-request regression produced 49 finite + 0 NA and 686 slots. For both sets, all nine scientific files and quality counts matched the qualified Linux CPU references byte-for-byte. This confirms regression consistency, not global optimizer convergence. The established projected-gradient exceptions remain; finite output and byte identity do not establish a global optimum.
 
-The detailed compact qualification summary is [here](../packaging/bioconda-public-qualification.json). The full logs, input hashes and large outputs remain on bioserver; no research inputs or raw results are published in this repository. [Linux compatibility and platform limits](LINUX_COMPATIBILITY.md) · [Release status](RELEASE_STATUS.md).
+The [qualification summary](../packaging/bioconda-public-qualification.json) lists the package hashes and checks for each build. Full logs, research inputs and raw results are excluded. [Linux compatibility and platform limits](LINUX_COMPATIBILITY.md) · [Release status](RELEASE_STATUS.md).
 
 ## Existing PyPI source and license records
 

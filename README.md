@@ -96,7 +96,7 @@ The `docs2` archives include a bundled README, bilingual tutorials, methods/perf
 
 ## Quick start
 
-The examples below use the portable package. For the PyPI installation, see the [installed-command quick start](docs/PACKAGE_INDEX.md#quick-start-with-the-installed-command).
+The examples below use the portable package. For Bioconda or PyPI, see the [quick start for installed packages](QUICKSTART.md).
 
 ### Codon-aligned input
 

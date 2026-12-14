@@ -97,7 +97,7 @@ Bioconda 包仅面向 Linux；PyPI 1.1.0rc10 和现有便携包仍保留各自�
 
 ## 快速运行
 
-以下示例使用便携包。通过 PyPI 安装时，请参见[已安装命令的快速入门](docs/PACKAGE_INDEX.md#quick-start-with-the-installed-command)。
+以下示例使用便携包。通过 Bioconda 或 PyPI 安装时，请参见[快速入门](QUICKSTART_ZH.md)。
 
 已有密码子比对数据时，在 Linux 解压目录执行：
 

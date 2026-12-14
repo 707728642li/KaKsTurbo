@@ -160,11 +160,9 @@
   "resume_and_compatibility_export": true,
   "explicit_gpu_unavailable_diagnostic_exit_4_no_cpu_fallback": true,
   "limits": [
-    "Qualification ran on bioserver Linux x86_64/glibc 2.35, Python 3.11; available Python 3.12/3.13 builds were verified in official repodata but not numerically qualified here.",
+    "Full qualification covered Linux x86-64 with glibc 2.35 and Python 3.11. For Python 3.12 and 3.13, only channel metadata was checked.",
     "GPU-enabled Linux execution was not validated by this run.",
     "Byte-identical regression confirms reproducibility against the qualified CPU references, not optimizer global convergence; existing projected-gradient exceptions remain.",
     "No research input or raw result is included in this summary."
-  ],
-  "remote_evidence_path": "/data/codexli/projects/kaksforge/indexes_20261018/qualification_from_bioconda_1.1.0",
-  "local_evidence_path": "Codex_test/kt_indexes_20261018/qualification_from_bioconda_1.1.0"
+  ]
 }

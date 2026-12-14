@@ -37,9 +37,9 @@ bash scripts/run_raw_cds_demo_linux.sh \
 
 ## 官方频道验收
 
-在 bioserver 的新 prefix 中安装了官方 `bioconda/linux-64` 主频道包 `kaksturbo 1.1.0`，build `py311hb7cf345_0`，SHA256 `529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee`。下载归档的哈希与频道 repodata 一致。完整验收平台为 Linux x86-64、glibc 2.35、Python 3.11；Python 3.12/3.13 仅确认包在频道元数据中可用，未在本轮运行完整回归。
+在新建的 Conda 环境中安装了官方 `bioconda/linux-64` 主频道包 `kaksturbo 1.1.0`，build `py311hb7cf345_0`，SHA256 `529d4f3855dac3ceab7a835fe7b64369c70ef512f3469b910cc03b9698bef8ee`。下载归档的哈希与频道 repodata 一致。完整验收平台为 Linux x86-64、glibc 2.35、Python 3.11；Python 3.12/3.13 仅确认包在频道元数据中可用，未在本轮运行完整回归。
 
-安装后的版本、CPU doctor、输入验证、三对计算（2 个有限值 + 1 个 NA）、resume、兼容导出及原始 CDS/PEP → MAFFT/PAL2NAL → 输入准备 → CPU 计算教程均通过。教程工具与 KaKsTurbo CLI 使用同一新 prefix，四个有向请求得到 3 个有限值和 1 个 NA。服务器无 GPU；显式 GPU doctor/run 请求均以诊断退出码 4 结束，未回退到 CPU。
+安装后的版本、CPU doctor、输入验证、三对计算（2 个有限值 + 1 个 NA）、resume、兼容导出及原始 CDS/PEP → MAFFT/PAL2NAL → 输入准备 → CPU 计算教程均通过。教程工具与 KaKsTurbo CLI 使用同一个新环境，四个有向请求得到 3 个有限值和 1 个 NA。服务器无 GPU；显式 GPU doctor/run 请求均以诊断退出码 4 结束，未回退到 CPU。
 
 1000 对回归得到 986 个有限值、14 个 NA、14000 个模型槽；49 对回归得到 49 个有限值、0 个 NA、686 个模型槽。两组的 9 种科学文件和质量计数都与已验收 Linux CPU 参考逐字节一致。该结果说明回归一致性，不代表所有模型都收敛或达到全局最优；既有投影梯度例外仍保留。
 

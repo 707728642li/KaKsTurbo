@@ -3,7 +3,7 @@
 ## Bioconda stable publication — 1.1.0
 
 - Bioconda PR #70404 was approved and merged; stable 1.1.0 is available on the official linux-64 main channel.
-- Qualify the published Python 3.11 package on bioserver, including the public-channel hash, full tutorial, explicit GPU-unavailable diagnostics, and exact 1,000 + 49 pair CPU regression.
+- Qualify the published Python 3.11 package on Linux x86-64, including the public-channel hash, full tutorial, explicit GPU-unavailable diagnostics, and exact 1,000 + 49 pair CPU regression.
 - Preserve the four prior reviewer responses and their resolved packaging changes; no scientific algorithm or paper changes.
 
 

@@ -27,7 +27,7 @@ The binary targets **x86-64 Linux with glibc ≥2.17** and does not replace syst
 | Ubuntu 22.04 container on Ubuntu 24.04 NVIDIA host | GPU installation and the same 1,000-pair / 49-pair backend-specific regression |
 | CentOS 7 container, glibc 2.17 | CPU installation, small fit and resume smoke check |
 | Native Ubuntu 22.04.5 | Raw CDS/PEP → MAFFT/PAL2NAL → prepare → CPU fit on four synthetic requests |
-| bioserver, Linux 6.8 / glibc 2.35, Bioconda Python 3.11 build | Fresh official-channel install, CPU doctor, validation, resume/export, full raw-CDS tutorial and 1,000 + 49 pair CPU regression |
+| Linux 6.8 / glibc 2.35, Bioconda Python 3.11 build | Fresh official-channel install, CPU doctor, validation, resume/export, full raw-CDS tutorial and 1,000 + 49 pair CPU regression |
 
 The GPU container uses the host kernel and NVIDIA driver; it mounts driver libraries rather than host libc. It does not certify every native Ubuntu 22.04 kernel/driver combination. Each full regression's nine standard outputs matched its previously validated **same-backend** reference byte-for-byte. These are installation regressions, not new performance measurements.
 
@@ -45,7 +45,7 @@ The precompiled backend requires compute capability ≥8.6, NVIDIA driver CUDA c
 
 The **portable archive is the public ready-to-run download**. Corresponding source is attached to the Release; the main repository includes the Windows rc10 interface snapshot and the pinned platform-native source. A source checkout needs a version-matched engine for packaging. See [source layout](SOURCE_LAYOUT.md) and [native build guidance](BUILDING_NATIVE.md).
 
-PyPI provides **1.1.0rc10** native Linux/Windows wheels. The Linux wheel is tagged manylinux_2_17_x86_64; auditwheel confirms that ABI requirement. A fresh installation from PyPI on native Ubuntu 22.04.5 passed the CPU example and complete raw-CDS tutorial. Stable Bioconda **1.1.0** is published on the official `linux-64` main channel. Its public Python 3.11 build passed an isolated install, tutorial and 1,000 + 49 pair regression on bioserver; the exact build and scope are recorded in [package-index qualification](PACKAGE_INDEX.md). Python 3.12/3.13 builds are listed but not covered by the full regression. This public-channel CPU acceptance is not a GPU-enabled Linux qualification; bioserver has no GPU and explicit GPU requests were confirmed to fail clearly without CPU fallback. Earlier GPU qualification remains tied to the unchanged pinned engine; this release acceptance did not rerun GPU fitting.
+PyPI provides **1.1.0rc10** native Linux/Windows wheels. The Linux wheel is tagged manylinux_2_17_x86_64; auditwheel confirms that ABI requirement. A fresh installation from PyPI on native Ubuntu 22.04.5 passed the CPU example and complete raw-CDS tutorial. Stable Bioconda **1.1.0** is published on the official `linux-64` main channel. Its public Python 3.11 build passed an isolated install, tutorial and 1,000 + 49 pair regression on Linux x86-64. See the build and scope in [package-index qualification](PACKAGE_INDEX.md). Python 3.12/3.13 builds are listed but not covered by the full regression. The test host had no GPU. Explicit GPU requests produced a diagnostic and exited without falling back to CPU. Earlier GPU qualification remains tied to the unchanged pinned engine; this release acceptance did not rerun GPU fitting.
 
 ## Numerical limits retained
 
